@@ -3,18 +3,25 @@
 ## 1. Genome Data Pipeline
 
 ### Objective
-To parse genome FASTA files using Biopython.
+To read and process genome sequences from FASTA files.
 
-### Library Used
+### Library Attempted
 Biopython 1.88
 
 ### Implementation
-The Bio.SeqIO module is used to read FASTA files
-and extract sequence records.
+The Bio.SeqIO module was selected to parse FASTA files and extract sequence records.
+
+### Issue Encountered
+The Biopython SeqIO import was blocked by Windows Code Integrity due to a compiled module restriction.
+
+### Alternative Approach
+A custom Python FASTA parser was implemented to read sequence identifiers and DNA sequences.
 
 ### Validation
 - Checks whether the FASTA file exists.
 - Checks whether the file contains sequences.
+- Validates DNA bases.
+- Handles missing headers and empty sequences.
 
 ## 2. Genome Chunking
 
