@@ -1,14 +1,11 @@
-from Bio import SeqIO
-from pathlib import Path
+from src.fasta_parser import parse_fasta
 
 
 def parse_genome_fasta(file_path):
-    file_path = Path(file_path)
-
-    if not file_path.exists():
-        raise FileNotFoundError("Genome FASTA file not found")
-
-    records = list(SeqIO.parse(file_path, "fasta"))
+    """
+    Parse a genome FASTA file using GeneWeaver's custom FASTA parser.
+    """
+    records = parse_fasta(file_path)
 
     if not records:
         raise ValueError("No genome sequences found")

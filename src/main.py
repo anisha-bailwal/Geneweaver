@@ -1,24 +1,40 @@
+
 from src.fasta_parser import parse_fasta
+from src.parallel_processor import process_sequences_parallel
+from src.system_dashboard import display_dashboard
 
-from src.dna_analyzer import (
-    calculate_length,
-    count_bases,
-    calculate_gc_content
-)
-fasta_file = "data/sample_sequences.fasta"
 
-records = parse_fasta(fasta_file)
-print("================================")
-print("       GENEWEAVER REPORT")
-print("================================")
-print(f"Total sequences: {len(records)}")
-for record in records:
-    length = calculate_length(record.sequence)
-    bases = count_bases(record.sequence)
-    gc_content = calculate_gc_content(record.sequence)
+def main():
+    fasta_file = "data/sample_sequences.fasta"
 
-    print("\n----------------------------")
-    print(f"Sequence ID: {record.sequence_id}")
-    print(f"Length: {length}")
-    print(f"Base Count: {bases}")
-    print(f"GC Content: {gc_content:.2f}%")
+    records = parse_fasta(fasta_file)
+
+    print("=" * 45)
+    print("          GENEWEAVER REPORT")
+    print("=" * 45)
+
+    print(f"Total sequences: {len(records)}")
+
+    print("\nDNA SEQUENCE ANALYSIS")
+    print("-" * 45)
+
+    for record in records:
+        print(f"\nSequence ID: {record.sequence_id}")
+        print(f"Sequence: {record.sequence}")
+
+    print("\nDASK PARALLEL PROCESSING")
+    print("-" * 45)
+
+    results = process_sequences_parallel(records)
+
+    for result in results:
+        print(f"\nSequence ID: {result['sequence_id']}")
+        print(f"Length: {result['length']}")
+        print(f"Base Count: {result['base_count']}")
+        print(f"GC Content: {result['gc_content']:.2f}%")
+
+    display_dashboard()
+
+
+if __name__ == "__main__":
+    main()
