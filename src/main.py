@@ -1,7 +1,12 @@
 
+
 from src.fasta_parser import parse_fasta
 from src.parallel_processor import process_sequences_parallel
 from src.system_dashboard import display_dashboard
+from src.alignment_pipeline import (
+    align_sequences,
+    display_alignment_report
+)
 
 
 def main():
@@ -32,6 +37,12 @@ def main():
         print(f"Length: {result['length']}")
         print(f"Base Count: {result['base_count']}")
         print(f"GC Content: {result['gc_content']:.2f}%")
+
+    if len(records) >= 2:
+        alignment_results = align_sequences(records)
+        display_alignment_report(alignment_results)
+    else:
+        print("\nAlignment skipped: at least two sequences are required.")
 
     display_dashboard()
 
