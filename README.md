@@ -300,7 +300,18 @@ The integrated application supports genomic data processing, DNA analysis, CRISP
 
 Actual CUDA-based GPU acceleration remains pending and has not been verified on the development hardware.
 
+## 10. Alignment Report Exporter
 
+- Exports sequence alignment results into a CSV file.
+- Records reference and target sequence IDs.
+- Stores alignment scores, matches, mismatches and gaps.
+- Includes sequence identity percentages.
+- Automatically creates the output directory when required.
+- Saves the report as `data/alignment_report.csv`.
+
+## Updated Testing Status
+
+The project currently contains 75 passing automated tests covering sequence parsing, DNA analysis, genome chunking, alignment, parallel processing, system monitoring and CSV report exporting.
 
 
 \## Conclusion

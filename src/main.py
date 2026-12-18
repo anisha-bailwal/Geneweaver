@@ -7,6 +7,7 @@ from src.alignment_pipeline import (
     align_sequences,
     display_alignment_report
 )
+from src.alignment_exporter import export_alignment_results
 
 
 def main():
@@ -41,6 +42,10 @@ def main():
     if len(records) >= 2:
         alignment_results = align_sequences(records)
         display_alignment_report(alignment_results)
+
+        report_file = export_alignment_results(alignment_results)
+        print(f"\nAlignment report exported to: {report_file}")
+
     else:
         print("\nAlignment skipped: at least two sequences are required.")
 
