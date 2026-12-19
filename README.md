@@ -1,324 +1,285 @@
-\# GeneWeaver – GPU-Accelerated CRISPR Alignment Engine
+# GeneWeaver – GPU-Accelerated CRISPR Alignment Engine
 
+## 1. Project Overview
 
+GeneWeaver is a Python-based genomic data processing and CRISPR alignment project designed to analyse DNA sequences, perform sequence alignment, process genomic data in parallel, and monitor system performance.
 
-\## Overview
+The project combines custom FASTA parsing, DNA analysis, CRISPR-related analysis, the Needleman-Wunsch alignment algorithm, Dask-based parallel processing, and automated CSV report generation.
 
+The current implementation primarily uses CPU-based processing. GPU hardware detection is available, while actual CUDA-based GPU computation remains a future development goal.
 
+## 2. Project Objectives
 
-GeneWeaver is a Python-based DNA sequence analysis and alignment project. It processes FASTA genome sequences, performs DNA analysis, identifies CRISPR-related PAM sites, and aligns DNA sequences using the Needleman-Wunsch algorithm.
+- Develop a reliable FASTA file parser for genomic data.
+- Validate DNA sequences and analyse nucleotide composition.
+- Calculate GC content and other DNA statistics.
+- Identify CRISPR-related PAM sites and guide sequences.
+- Divide genomic sequences into manageable chunks.
+- Implement global DNA sequence alignment.
+- Analyse alignment scores and sequence identity.
+- Use Dask for parallel DNA sequence processing.
+- Monitor CPU, RAM and GPU hardware information.
+- Export alignment results into CSV reports.
 
+## 3. Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| Python | Core development language |
+| Dask | Parallel sequence processing |
+| psutil | CPU and memory monitoring |
+| CSV | Alignment report generation |
+| Pytest | Automated testing |
+| PowerShell CIM | GPU hardware detection |
 
-The project also includes Dask-based parallel processing and a terminal-based system performance dashboard.
+## 4. Implemented Modules
 
+### 4.1 FASTA Parser
 
+The custom FASTA parser reads genomic sequences from FASTA files.
 
-\## Features
+Features:
+- Reads sequence identifiers and DNA sequences.
+- Validates DNA bases (A, T, G and C).
+- Detects duplicate sequence identifiers.
+- Handles missing headers and empty sequences.
+- Provides structured DNA sequence records.
 
+### 4.2 DNA Analyzer
 
+Analyses the composition of DNA sequences.
 
-\### 1. FASTA Parsing
+Features:
+- Calculates sequence length.
+- Counts individual nucleotide bases.
+- Calculates GC content percentage.
+- Generates DNA composition statistics.
 
-\- Reads DNA sequences from FASTA files.
+### 4.3 CRISPR Analyzer
 
-\- Extracts sequence IDs and DNA sequences.
+Provides CRISPR-related sequence analysis.
 
-\- Validates DNA bases.
+Features:
+- Identifies PAM sites.
+- Generates guide RNA-related sequence information.
+- Calculates guide sequence GC content.
 
+### 4.4 Genome Chunker
 
+Divides large genomic sequences into smaller sections to support manageable data processing.
 
-\### 2. DNA Analysis
+### 4.5 Sequence Alignment Engine
 
-\- Calculates sequence length.
+Implements the Needleman-Wunsch global alignment algorithm.
 
-\- Counts A, T, G and C bases.
+Scoring parameters:
+- Match: +2
+- Mismatch: -1
+- Gap: -2
 
-\- Calculates GC content.
+Features:
+- Generates global sequence alignments.
+- Calculates alignment scores.
+- Uses dynamic programming and traceback.
 
+### 4.6 Alignment Statistics
 
+Calculates:
+- Matches
+- Mismatches
+- Gaps
+- Sequence identity percentage
 
-\### 3. Genome Chunking
+### 4.7 Alignment Visualizers
 
-\- Divides large DNA sequences into smaller chunks.
+The project includes alignment visualization and scoring matrix visualization modules to help inspect sequence alignment results.
 
-\- Tracks chunk start and end positions.
+### 4.8 Alignment Pipeline
 
+The integrated alignment pipeline selects the first DNA sequence as the reference and aligns the remaining sequences against it.
 
+Features:
+- Processes multiple target sequences.
+- Displays alignment progress.
+- Calculates alignment statistics.
+- Generates a final alignment report.
 
-\### 4. CRISPR Analysis
+### 4.9 Dask Parallel Processor
 
-\- Identifies PAM sites.
+Uses Dask delayed tasks and the threaded scheduler for parallel DNA analysis.
 
-\- Generates guide RNA candidates.
+Features:
+- Processes multiple DNA records.
+- Calculates sequence statistics.
+- Supports CPU-based parallel execution.
 
-\- Calculates guide GC content.
+### 4.10 Performance Monitor
 
+Uses psutil to monitor:
+- CPU utilization.
+- Total RAM.
+- Used RAM.
+- Available RAM.
+- Memory utilization percentage.
 
+### 4.11 GPU Monitor
 
-\### 5. DNA Sequence Alignment
+Detects available GPU hardware using Windows PowerShell CIM.
 
-\- Implements the Needleman-Wunsch algorithm.
+The current development system detects AMD Radeon integrated graphics. Actual GPU compute support has not been verified or implemented.
 
-\- Uses match, mismatch and gap scoring.
+### 4.12 System Dashboard
 
-\- Generates a scoring matrix.
+Displays system monitoring information in the terminal, including CPU usage, RAM statistics and detected GPU hardware.
 
+### 4.13 Alignment Report Exporter
 
+Exports alignment results into a CSV file.
 
-\### 6. Alignment Visualization and Statistics
+Features:
+- Exports reference and target sequence IDs.
+- Includes aligned DNA sequences.
+- Records alignment scores and alignment lengths.
+- Stores matches, mismatches and gaps.
+- Includes sequence identity percentages.
+- Validates required fields.
+- Checks alignment sequence lengths.
+- Automatically creates the output directory.
 
-\- Displays aligned DNA sequences.
+**Generated report:** `data/alignment_report.csv`
 
-\- Calculates matches, mismatches and gaps.
-
-\- Reports alignment identity percentages.
-
-\- Visualizes the scoring matrix.
-
-
-
-\### 7. Parallel Processing
-
-\- Uses Dask Delayed to create independent DNA processing tasks.
-
-\- Executes tasks using Dask's threaded scheduler.
-
-\- Processes multiple DNA sequences.
-
-
-
-\### 8. Performance Monitoring
-
-\- Monitors CPU usage.
-
-\- Reports RAM usage.
-
-\- Detects the available GPU hardware.
-
-\- Displays system information through a terminal dashboard.
-
-
-
-\## Project Structure
-
-
+## 5. Project Structure
 
 ```text
-
 Geneweaver/
-
 │
-
 ├── data/
-
-│   └── sample\_sequences.fasta
-
+│   ├── sample_sequences.fasta
+│   └── alignment_report.csv
 │
-
 ├── docs/
-
-│   ├── ARCHITECTURE.md
-
-│   ├── DATASET\_GUIDE.md
-
-│   ├── WEEK1\_DOCUMENTATION.md
-
-│   └── ALIGNMENT\_MATRIX\_VISUALIZER.md
-
 │
-
 ├── src/
-
+│   ├── fasta_parser.py
+│   ├── dna_analyzer.py
+│   ├── crispr_analyzer.py
+│   ├── genome_chunker.py
+│   ├── genome_pipeline.py
 │   ├── alignment.py
-
-│   ├── alignment\_matrix\_visualizer.py
-
-│   ├── alignment\_stats.py
-
-│   ├── alignment\_visualizer.py
-
+│   ├── alignment_stats.py
+│   ├── alignment_visualizer.py
+│   ├── alignment_matrix_visualizer.py
+│   ├── alignment_pipeline.py
+│   ├── alignment_exporter.py
+│   ├── parallel_processor.py
+│   ├── performance_monitor.py
+│   ├── gpu_monitor.py
+│   ├── system_dashboard.py
 │   ├── benchmark.py
-
-│   ├── crispr\_analyzer.py
-
-│   ├── dna\_analyzer.py
-
-│   ├── fasta\_parser.py
-
-│   ├── genome\_chunker.py
-
-│   ├── genome\_pipeline.py
-
-│   ├── gpu\_monitor.py
-
-│   ├── main.py
-
-│   ├── parallel\_processor.py
-
-│   ├── performance\_monitor.py
-
-│   └── system\_dashboard.py
-
+│   └── main.py
 │
-
-└── tests/
-
+├── tests/
+│   ├── test_fasta_parser.py
+│   ├── test_dna_analyzer.py
+│   ├── test_genome_chunker.py
+│   ├── test_alignment.py
+│   ├── test_alignment_stats.py
+│   ├── test_alignment_visualizer.py
+│   ├── test_alignment_matrix_visualizer.py
+│   ├── test_gpu_monitor.py
+│   ├── test_parallel_processor.py
+│   ├── test_performance_monitor.py
+│   ├── test_system_dashboard.py
+│   ├── test_alignment_pipeline.py
+│   └── test_alignment_exporter.py
+│
+├── README.md
+└── .gitignore
 ```
 
+## 6. Installation and Setup
 
+### Requirements
 
-\## Requirements
+- Python 3.14
+- Dask
+- psutil
+- pytest
 
-
-
-\- Python 3.14
-
-\- Dask
-
-\- psutil
-
-\- pytest
-
-
-
-Install dependencies:
-
-
+### Install Dependencies
 
 ```bash
-
-python -m pip install "dask\[delayed]" psutil pytest
-
+pip install dask psutil pytest
 ```
 
+### Run the Application
 
-
-\## How to Run
-
-
-
-Run the main GeneWeaver application:
-
-
+From the project root directory:
 
 ```bash
-
 python -m src.main
-
 ```
 
+The application reads the sample FASTA file, performs DNA analysis, executes parallel processing, aligns sequences, exports the alignment report and displays system monitoring information.
 
-
-Run the terminal performance dashboard:
-
-
+### Run Automated Tests
 
 ```bash
-
-python -m src.system\_dashboard
-
-```
-
-
-
-Run the alignment matrix visualizer:
-
-
-
-```bash
-
-python -m src.alignment\_matrix\_visualizer
-
-```
-
-
-
-\## Testing
-
-
-
-Run all automated tests:
-
-
-
-```bash
-
 python -m pytest -v
-
 ```
 
+## 7. Sample Output
 
+The sample dataset contains 10 DNA sequences.
 
-The current test suite contains 65 passing tests.
+The integrated alignment pipeline uses `sequence_001` as the reference and aligns the remaining nine sequences against it.
 
+The generated report includes alignment scores, aligned DNA sequences, matches, mismatches, gaps and identity percentages.
 
+## 8. Testing and Validation
 
-\## Hardware and Implementation Limitations
+The project currently has **77 passing automated tests**.
 
+Testing covers:
 
+- FASTA parsing and validation.
+- DNA sequence analysis.
+- Genome chunking.
+- Needleman-Wunsch alignment.
+- Alignment statistics.
+- Alignment visualizers.
+- Parallel processing.
+- GPU hardware detection.
+- Performance monitoring.
+- System dashboard.
+- Alignment pipeline.
+- CSV report exporting and validation.
 
-\- DNA alignment currently uses a CPU-based Needleman-Wunsch implementation.
+## 9. Hardware and Implementation Limitations
 
-\- Dask parallel processing uses the threaded scheduler.
+The project was developed and tested on a Windows-based system with an AMD Ryzen 5 7520U processor and integrated AMD Radeon graphics.
 
-\- GPU detection is implemented, but GPU computation is not yet verified or implemented.
+Current implementation limitations:
 
-\- The development system uses AMD Radeon integrated graphics. NVIDIA CUDA is not supported by this hardware.
+- Sequence alignment is CPU-based.
+- Dask parallel processing uses the threaded CPU scheduler.
+- GPU hardware detection is implemented.
+- Actual CUDA kernels and GPU-based alignment computation are not yet implemented.
+- GPU compute support has not been verified on the development hardware.
 
-\- Biopython integration encountered a Windows Code Integrity restriction; a custom Python FASTA parser is used for the working parsing pipeline.
+These limitations are documented to distinguish implemented functionality from planned GPU acceleration.
 
+## 10. Future Scope
 
+- Implement hardware-compatible GPU acceleration.
+- Explore suitable GPU computing frameworks for supported AMD hardware.
+- Improve processing performance for larger genomic datasets.
+- Extend parallel alignment capabilities.
+- Add more detailed performance benchmarking.
+- Improve monitoring of processing and hardware utilization.
 
-\## Future Scope
+## 11. Conclusion
 
+GeneWeaver provides an integrated foundation for genomic sequence processing and CRISPR-related analysis. It combines FASTA parsing, DNA analysis, sequence alignment, parallel processing, system monitoring and automated report generation.
 
-
-\- Add hardware-compatible GPU acceleration.
-
-\- Explore supported AMD GPU computing technologies.
-
-\- Improve parallel alignment performance.
-
-\- Add detailed performance comparisons for different sequence sizes.
-
-## 9. Integrated Alignment Pipeline
-
-- Aligns multiple DNA sequences against a selected reference sequence.
-- Uses the Needleman-Wunsch global alignment algorithm.
-- Calculates alignment scores and sequence identity.
-- Reports matches, mismatches and gaps.
-- Displays alignment progress and generates a final alignment report.
-
-## Updated Testing Status
-
-The project currently contains 71 passing automated tests covering FASTA parsing, DNA analysis, genome chunking, sequence alignment, parallel processing, system monitoring and alignment pipeline integration.
-
-## Current Implementation Status
-
-The integrated application supports genomic data processing, DNA analysis, CRISPR-related analysis, CPU-based parallel processing, sequence alignment and system monitoring.
-
-Actual CUDA-based GPU acceleration remains pending and has not been verified on the development hardware.
-
-## 10. Alignment Report Exporter
-
-- Exports sequence alignment results into a CSV file.
-- Records reference and target sequence IDs.
-- Stores alignment scores, matches, mismatches and gaps.
-- Includes sequence identity percentages.
-- Automatically creates the output directory when required.
-- Saves the report as `data/alignment_report.csv`.
-
-## Updated Testing Status
-
-The project currently contains 75 passing automated tests covering sequence parsing, DNA analysis, genome chunking, alignment, parallel processing, system monitoring and CSV report exporting.
-
-
-\## Conclusion
-
-
-
-GeneWeaver combines DNA sequence processing, CRISPR-related analysis, sequence alignment, parallel CPU processing, and system monitoring in a modular Python application.
-
-
-
+The project demonstrates modular Python development, algorithm implementation, automated testing and integration of multiple computational components. GPU acceleration remains an important area for future development.

@@ -11,6 +11,8 @@ def sample_results():
             "reference_id": "seq1",
             "target_id": "seq2",
             "alignment_score": 5,
+            "aligned_reference": "ATGC",
+            "aligned_target": "ATCC",
             "statistics": {
                 "matches": 3,
                 "mismatches": 1,
@@ -37,12 +39,12 @@ def test_export_writes_correct_headers(tmp_path):
     export_alignment_results(sample_results(), str(output))
 
     with output.open(encoding="utf-8") as file:
-        reader = csv.reader(file)
-        headers = next(reader)
+        headers = next(csv.reader(file))
 
-    assert headers[0] == "Reference ID"
-    assert headers[1] == "Target ID"
-    assert "Identity Percentage" in headers
+    assert "Reference ID" in headers
+    assert "Aligned Reference" in headers
+    assert "Aligned Target" in headers
+    assert "Alignment Length" in headers
 
 
 def test_export_writes_alignment_data(tmp_path):
@@ -55,8 +57,30 @@ def test_export_writes_alignment_data(tmp_path):
     assert rows[0]["Reference ID"] == "seq1"
     assert rows[0]["Target ID"] == "seq2"
     assert rows[0]["Alignment Score"] == "5"
+    assert rows[0]["Aligned Reference"] == "ATGC"
+    assert rows[0]["Aligned Target"] == "ATCC"
+    assert rows[0]["Alignment Length"] == "4"
 
 
 def test_empty_results_raise_error(tmp_path):
     with pytest.raises(ValueError):
         export_alignment_results([], str(tmp_path / "empty.csv"))
+
+
+def test_missing_field_raises_error(tmp_path):
+    invalid_result = [{"reference_id": "seq1"}]
+
+    with pytest.raises(ValueError):
+        export_alignment_results(
+            invalid_result, str(tmp_path / "invalid.csv")
+        )
+
+
+def test_unequal_alignment_lengths_raise_error(tmp_path):
+    invalid_result = sample_results()
+    invalid_result[0]["aligned_target"] = "ATC"
+
+    with pytest.raises(ValueError):
+        export_alignment_results(
+            invalid_result, str(tmp_path / "invalid.csv")
+        )
